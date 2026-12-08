@@ -9,7 +9,7 @@ DATASET_GROUP=$(aws personalize create-dataset-group --name rotalo-dev-dataset-g
 
 INTERACTIONS_SCHEMA=$(aws personalize create-schema --name rotalo-dev-interactions-schema --schema file://data/interactions.json --query "schemaArn" --output text)
 ITEMS_SCHEMA=$(aws personalize create-schema --name rotalo-dev-items-schema --schema file://data/items.json --query "schemaArn" --output text)
-USERS_SCHEMA=$(aws personalize create-schema --name rotalo-dev-users-schema --schema file://data/users.json --query "schemaArn" --output text)
+USERS_SCHEMA=$(aws personalize create-schema --name rotalo-dev-users-schema --schema file://data/users.json --query "schemaArn" --output text) 
 
 INTERACTIONS_DATASET=$(aws personalize create-dataset --name rotalo-dev-interactions-dataset --dataset-group-arn $DATASET_GROUP --dataset-type interactions --schema-arn $INTERACTIONS_SCHEMA --query "datasetArn" --output text)
 ITEMS_DATASET=$(aws personalize create-dataset --name rotalo-dev-items-dataset --dataset-group-arn $DATASET_GROUP --dataset-type items --schema-arn $ITEMS_SCHEMA --query "datasetArn" --output text)
